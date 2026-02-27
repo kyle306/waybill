@@ -1,0 +1,125 @@
+{
+  "general_info": {
+    "customer": {
+      "type": "string",
+      "description": "Who booked the freight service"
+    },
+    "load_id": {
+      "type": "string",
+      "description": "The ID of the load"
+    },
+    "revenue": {
+      "type": "number",
+      "description": "The revenue of the load"
+    },
+    "distance": {
+      "type": "number",
+      "description": "The total distance of the load"
+    },
+    "tailer_type": {
+      "type": "string",
+      "description": "The type of the trailer for the load"
+    },
+    "tailer_length": {
+      "type": "number",
+      "description": "The length of the trailer"
+    },
+    "customer_contact": {
+      "type": "string",
+      "description": "The contact name of customer"
+    },
+    "customer_phone": {
+      "type": "string",
+      "description": "The phone of customer contact"
+    },
+    "customer_email": {
+      "type": "string",
+      "description": "The email of customer contact",
+      "format": "email"
+    },
+    "carrier_contact": {
+      "type": "string",
+      "description": "The contact info of the carrier"
+    },
+    "carrier_phone": {
+      "type": "string",
+      "description": "The phone of carrier contact"
+    },
+    "carrier_email": {
+      "type": "string",
+      "description": "The email of carrier contact",
+      "format": "email"
+    }
+  },
+  "commodities": {
+    "type": "array",
+    "description": "The list of commodities",
+    "items": {
+      "type": "object",
+      "properties": {
+        "commodity": {
+          "type": "string",
+          "description": "The ID of the load"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The number of the commodity"
+        },
+        "package_type": {
+          "type": "string",
+          "description": "The type of the package"
+        },
+        "weight": {
+          "type": "number",
+          "description": "The lbs weight of the commodity"
+        }
+      }
+    }
+  },
+  "route_stops": {
+    "type": "array",
+    "description": "The list of the stops for the route",
+    "items": {
+      "type": "object",
+      "properties": {
+        "stop_type": {
+          "type": "string",
+          "description": "Type of stop"
+        },
+        "full_address": {
+          "type": "string",
+          "description": "The address of the stop"
+        },
+        "date_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the trailer stoped"
+        }, 
+        "business_name": {
+          "type": "string",
+          "description": "The name of stop"
+        },
+        "operation_at_stop": {
+          "type": "string",
+          "description": "The operation at the stop"
+        },
+        "commodity": {
+          "type": "string",
+          "description": "The commodity operated at the stop"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The number of the commodity"
+        },
+        "package_type": {
+          "type": "string",
+          "description": "The type of the package"
+        },
+        "special_instructions": {
+          "type": "string",
+          "description": "The special instructions"
+        }
+      }
+    }
+  }
+}
