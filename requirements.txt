@@ -1,0 +1,4 @@
+pydantic
+google-generativeai
+pytest
+pdf2image
