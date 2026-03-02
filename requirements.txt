@@ -1,4 +1,5 @@
 pydantic
 google-generativeai
 pytest
-pdf2image
+streamlit
+pandas

@@ -1,45 +1,43 @@
 from __future__ import annotations
 
-from datetime import datetime
-
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class GeneralInfo(BaseModel):
-    customer: str
-    load_id: str
-    revenue: float
-    distance: float
-    tailer_type: str
-    tailer_length: float
-    customer_contact: str
-    customer_phone: str
-    customer_email: str
-    carrier_contact: str
-    carrier_phone: str
-    carrier_email: str
+    customer: str | None = None
+    load_id: str | None = None
+    revenue: float | None = None
+    distance: float | None = None
+    tailer_type: str | None = None
+    tailer_length: float | None = None
+    customer_contact: str | None = None
+    customer_phone: str | None = None
+    customer_email: str | None = None
+    carrier_contact: str | None = None
+    carrier_phone: str | None = None
+    carrier_email: str | None = None
 
 
 class CommodityItem(BaseModel):
-    commodity: str
-    quantity: float
-    package_type: str
-    weight: float
+    commodity: str | None = None
+    quantity: float | None = None
+    package_type: str | None = None
+    weight: float | None = None
 
 
 class RouteStop(BaseModel):
-    stop_type: str
-    full_address: str
-    date_time: datetime
-    business_name: str
-    operation_at_stop: str
-    commodity: str
-    quantity: float
-    package_type: str
-    special_instructions: str
+    stop_type: str | None = None
+    full_address: str | None = None
+    date_time: str | None = None
+    business_name: str | None = None
+    operation_at_stop: str | None = None
+    commodity: str | None = None
+    quantity: float | None = None
+    package_type: str | None = None
+    special_instructions: str | None = None
 
 
 class WaybillData(BaseModel):
-    general_info: GeneralInfo
-    commodities: list[CommodityItem]
-    route_stops: list[RouteStop]
+    general_info: GeneralInfo = Field(default_factory=GeneralInfo)
+    commodities: list[CommodityItem] = Field(default_factory=list)
+    route_stops: list[RouteStop] = Field(default_factory=list)
