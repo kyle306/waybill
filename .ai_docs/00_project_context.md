@@ -1,11 +1,13 @@
 # 物流单据智能提取系统 (Logistics Extractor)
 ## 1. 业务目标
-用户通过网页上传物流单据（PDF或图片），系统调用 Gemini API，提取关键物流信息并以表格呈现。
+用户通过网页上传物流单据（PDF），系统调用 Gemini API 提取关键信息，并在 UI 直接展示结构化 JSON 结果。
+
 ## 2. 技术栈
 - 前端与交互：Streamlit
 - AI 模型接口：google-generativeai
-- 数据处理：Pydantic, Pandas
-## 3. 核心规范 (NFR)
-- 必须使用 Gemini 的结构化输出能力来强制输出 JSON。
-- 必须在 UI 上提供友好的加载动画和错误提示。
-- API 调用逻辑与 UI 渲染逻辑需尽量解耦。
+- 数据处理与校验：Pydantic
+
+## 3. 当前业务范围
+- 输入：单页或多页 PDF（bytes 或文件对象）。
+- 提取：基于 Gemini 原生 PDF 能力，按单次上下文处理整份文档。
+- 输出：返回并展示经过 Pydantic 校验的 JSON 数据。
